@@ -1,0 +1,71 @@
+<div class="leads-wrapper">
+  <div *ngIf="message" class="notification">{{ message }}</div>
+  <div class="tabs">
+    <button class="tab" [class.active]="activeTab === 'invited'" (click)="activeTab = 'invited'">
+      Invited
+    </button>
+    <button class="tab" [class.active]="activeTab === 'accepted'" (click)="activeTab = 'accepted'">
+      Accepted
+    </button>
+  </div>
+
+  <div class="leads-container" *ngIf="activeTab === 'invited'">
+    <div *ngIf="loading">Loading leads...</div>
+    <div *ngIf="!loading && leads.length === 0">No guest leads.</div>
+
+    <div *ngFor="let lead of leads" class="lead-card invited">
+      <div class="lead-header">
+        <div class="avatar">{{ lead.fullName.charAt(0) }}</div>
+        <div class="header-info">
+          <h3>{{ lead.fullName.split(' ')[0] }}</h3>
+          <p>{{ lead.dateCreated | date : 'MMMM, d yyyy @ h:mma' }}</p>
+        </div>
+      </div>
+
+      <div class="lead-info">
+        <span>📍 {{ lead.suburb }}</span>
+        <span>👜 {{ lead.category }}</span>
+        <span>🆔 Job ID: {{ lead.id }}</span>
+      </div>
+
+      <p class="description">{{ lead.description }}</p>
+
+      <div class="lead-footer">
+        <div class="actions">
+          <button class="btn-accept" (click)="accept(lead)">Accept</button>
+          <button class="btn-decline" (click)="decline(lead)">Decline</button>
+        </div>
+        <span class="price">{{ lead.price | currency : 'USD' }} Lead Invitation</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="leads-container" *ngIf="activeTab === 'accepted'">
+    <div *ngIf="loading">Loading leads...</div>
+    <div *ngIf="!loading && acceptedLeads.length === 0">No leads accepted.</div>
+
+    <div *ngFor="let lead of acceptedLeads" class="lead-card accepted">
+      <div class="lead-header">
+        <div class="avatar">{{ lead.fullName.charAt(0) }}</div>
+        <div class="header-info">
+          <h3>{{ lead.fullName }}</h3>
+          <p>{{ lead.dateCreated | date : 'MMMM, d yyyy @ h:mma' }}</p>
+        </div>
+      </div>
+
+      <div class="lead-info">
+        <span>📍 {{ lead.suburb }}</span>
+        <span>👜 {{ lead.category }}</span>
+        <span>🆔 Job ID: {{ lead.id }}</span>
+        <span class="price">💲 Lead Invitation: {{ lead.price | currency : 'USD' }}</span>
+      </div>
+
+      <div class="lead-info">
+        <span>📞 {{ lead.phoneNumber }}</span>
+        <span>✉️ {{ lead.email }}</span>
+      </div>
+
+      <p class="description">{{ lead.description }}</p>
+    </div>
+  </div>
+</div>
